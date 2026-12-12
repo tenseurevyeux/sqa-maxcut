@@ -1,0 +1,16 @@
+# Byte-compiled and tool caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# Environments and local configuration
+.venv/
+.env
+.env.*
+
+# Generated benchmark output
+results/
+*.csv

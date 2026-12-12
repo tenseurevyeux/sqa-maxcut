@@ -1,0 +1,39 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "maxcut-bench"
+version = "0.1.0"
+description = "Reproducible benchmarks for weighted Max-Cut heuristics."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [{ name = "MaxCut Bench Contributors" }]
+dependencies = ["numpy>=2.0,<3.0"]
+
+[dependency-groups]
+dev = ["pytest>=8.0", "ruff>=0.9"]
+jupyter = ["ipykernel>=7.4.0"]
+
+[project.scripts]
+maxcut-bench = "maxcut_bench.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/maxcut_bench"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 88
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "UP", "B"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+
